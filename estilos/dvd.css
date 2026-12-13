@@ -1,0 +1,76 @@
+.escena-dvd,
+.escena-dvd * {
+  box-sizing: border-box;
+}
+
+.escena-dvd {
+  position: relative;
+  container-type: size;
+  background-color: #0d1117;
+  width: 100%;
+  height: 360px;
+  margin: 15px 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* 1. Movimiento horizontal (Eje X) */
+.escena-dvd .dvd-x {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: moverXDvd 4.3s linear infinite alternate;
+}
+
+/* 2. Movimiento vertical (Eje Y) + cambio de color estilo DVD */
+.escena-dvd .dvd-y {
+  width: 140px;
+  height: 70px;
+  background-color: #00a8ff;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  animation:
+    moverYDvd 2.9s linear infinite alternate,
+    cambiarColorDvd 12s steps(1) infinite;
+}
+
+/* Rebote exacto contra los bordes izquierdo y derecho del contenedor */
+@keyframes moverXDvd {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100cqw - 140px));
+  }
+}
+
+/* Rebote exacto contra los bordes superior e inferior del contenedor */
+@keyframes moverYDvd {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(100cqh - 70px));
+  }
+}
+
+/* Paleta clásica de colores vivos tipo DVD */
+@keyframes cambiarColorDvd {
+  0%   { background-color: #00a8ff; } /* Azul DVD */
+  17%  { background-color: #2ecc71; } /* Verde */
+  34%  { background-color: #f1c40f; } /* Amarillo */
+  51%  { background-color: #ff3b9a; } /* Magenta / Rosa */
+  68%  { background-color: #00e5ff; } /* Cian */
+  85%  { background-color: #9b59b6; } /* Violeta */
+  100% { background-color: #00a8ff; }
+}
